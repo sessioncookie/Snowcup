@@ -258,6 +258,60 @@ ol.rules li .tag{margin-left:8px;vertical-align:2px}
 .pp.c .role{color:var(--red)}
 .empty{display:none;padding:40px;text-align:center;color:var(--ice-dim);background:var(--panel)}
 
+
+/* history */
+.hof{--cut:20px;position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;margin-top:16px;padding:24px 30px;text-decoration:none;background:linear-gradient(100deg,rgba(242,193,78,.14),var(--panel) 45%);border-left:4px solid var(--gold);transition:transform .2s,background .2s}
+.hof:hover{transform:translateY(-3px)}
+.hof .cup{font:700 46px/1 "Chakra Petch";color:var(--gold)}
+.hof b{display:block;font:900 24px "Noto Sans TC"}
+.hof span{color:var(--ice-dim);font-size:14px}
+.hof .go{font:700 14px "Chakra Petch";letter-spacing:.16em;color:var(--gold);white-space:nowrap}
+.champs{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:12px;align-items:end}
+.champ{--cut:18px;position:relative;overflow:hidden;background:var(--panel);padding:22px 22px 20px;border-top:4px solid}
+.champ.r1{border-color:var(--gold);background:linear-gradient(180deg,rgba(242,193,78,.14),var(--panel) 55%);padding-top:40px}
+.champ.r2{border-color:var(--silver);padding-top:28px}
+.champ.r3{border-color:var(--bronze)}
+.champ .place{font:700 13px "Chakra Petch";letter-spacing:.2em;color:var(--ice-dim)}
+.champ.r1 .place{color:var(--gold)}
+.champ h4{margin:6px 0 2px;font:900 22px/1.3 "Noto Sans TC";overflow-wrap:anywhere}
+.champ .tg{font:700 13px "Chakra Petch";letter-spacing:.14em;color:var(--red)}
+.champ .pts{position:absolute;right:18px;top:16px;font:700 30px/1 "Chakra Petch"}
+.champ.r1 .pts{color:var(--gold);font-size:38px}
+.champ .pts small{font-size:12px;color:var(--ice-dim);margin-left:3px}
+.champ ul{list-style:none;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--line);display:grid;gap:4px;font-size:14px}
+.champ li::before{content:"";display:inline-block;width:6px;height:6px;margin-right:8px;background:var(--red);transform:rotate(45deg);vertical-align:2px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.seg button{--cut:9px;font:700 15px "Noto Sans TC";color:var(--ice-dim);background:var(--panel);border:0;padding:9px 20px;cursor:pointer}
+.seg button:hover{color:var(--ink);background:var(--panel-2)}
+.seg button.on{background:var(--red);color:#fff}
+.tblwrap{--cut:16px;background:var(--panel);overflow-x:auto}
+table.sb{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}
+.sb th{font:700 11px "Chakra Petch";letter-spacing:.12em;color:var(--ice-dim);text-align:center;padding:14px 8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.sb th small{display:block;font:500 12px "Noto Sans TC";letter-spacing:0;color:var(--ice)}
+.sb td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:center;font:500 15px "Chakra Petch";font-variant-numeric:tabular-nums}
+.sb tr:last-child td{border:0}
+.sb td.tm-n{text-align:left;font:700 14px "Noto Sans TC";min-width:180px}
+.sb td.tm-n em{font-style:normal;font:700 11px "Chakra Petch";letter-spacing:.12em;color:var(--red);margin-left:8px}
+.sb td.rk{font:700 18px "Chakra Petch";width:56px;color:var(--ice-dim)}
+.sb td.tot{font:700 18px "Chakra Petch";color:var(--ink)}
+.sb td.na{color:#3d5577}
+.sb tr.top1 td.rk,.sb tr.top1 td.tot{color:var(--gold)}
+.sb tr.top2 td.rk{color:var(--silver)}
+.sb tr.top3 td.rk{color:var(--bronze)}
+.sb tr.top1{background:rgba(242,193,78,.06)}
+.sb tbody tr:hover{background:rgba(188,216,234,.04)}
+.sb td.hi{color:var(--red);font-weight:700}
+.h-teams{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ht{--cut:14px;background:var(--panel);padding:16px 18px;border-left:3px solid var(--line)}
+.ht.top{border-left-color:var(--gold)}
+.ht-h{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.ht-h .rk{font:700 22px/1 "Chakra Petch";color:var(--red);min-width:34px}
+.ht.top .rk{color:var(--gold)}
+.ht-h h4{margin:0;font:900 16px/1.35 "Noto Sans TC";overflow-wrap:anywhere}
+.ht-h small{display:block;font:700 11px "Chakra Petch";letter-spacing:.12em;color:var(--ice-dim)}
+.ht ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.ht li{font-size:13px;padding:2px 10px;background:var(--panel-2);overflow-wrap:anywhere}
+.ht li.sb2{background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--ice-dim)}
 /* valorant */
 .soon{--cut:24px;position:relative;overflow:hidden;margin-top:16px;padding:56px 44px;background:var(--panel);text-align:center}
 .soon::after{content:"COMING SOON";position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);font:700 120px/1 "Chakra Petch";color:rgba(188,216,234,.04);white-space:nowrap;pointer-events:none}
@@ -284,15 +338,23 @@ footer a:hover{color:var(--red)}
   .hero-logo{width:170px;order:-1}
   .games,.prizes{grid-template-columns:1fr}
   .stats,.maps{grid-template-columns:1fr 1fr}
+  .h-teams{grid-template-columns:1fr 1fr}
   .teams{grid-template-columns:1fr}
   .page-head img{width:96px;right:16px;opacity:.35}
 }
 @media (max-width:640px){
+  .champs{grid-template-columns:1fr}
+  .champ.r1{order:-1}
+  .h-teams{grid-template-columns:1fr}
+  .hof{grid-template-columns:auto 1fr;padding:20px}
+  .hof .go{grid-column:1/-1}
+
   :root{--hh:56px}
   .bar{padding:0 12px}
   .brand img{width:32px;height:32px}
   .brand b{font-size:18px}
-  nav a{padding:8px 9px;font-size:14px}
+  nav a{padding:8px 7px;font-size:13px}
+  .brand>span{display:none}
   nav a.on::after{left:9px;right:9px}
   main{padding:0 14px 64px}
   .hero{padding:28px 20px 24px}
@@ -328,7 +390,7 @@ footer a:hover{color:var(--red)}
 <body>
 <header><div class="bar">
   <a class="brand" href="#home"><img src="logo.webp" alt=""><span><b>傲雪盃</b><small>SNOW CUP</small></span></a>
-  <nav id="nav"><a href="#home" data-k="home">首頁</a><a href="#apex" data-k="apex">Apex 英雄</a><a href="#valorant" data-k="valorant">特戰英豪</a></nav>
+  <nav id="nav"><a href="#home" data-k="home">首頁</a><a href="#apex" data-k="apex">Apex 英雄</a><a href="#valorant" data-k="valorant">特戰英豪</a><a href="#history" data-k="history">歷史賽事</a></nav>
 </div></header>
 <main id="app"><noscript><p style="padding:40px 0">請開啟 JavaScript 以瀏覽傲雪盃網站。</p></noscript></main>
 <footer><div class="in"><span>© 傲雪盃社群賽　·　創辦人 銀犬雪月</span><span><a href="https://www.twitch.tv/whitesnowmoon" target="_blank" rel="noopener noreferrer">Twitch</a><a href="https://discord.gg/VSdDYkJHm" target="_blank" rel="noopener noreferrer">Discord</a></span></div></footer>
@@ -373,6 +435,7 @@ function home(){
   '<div class="games rise"><a class="game cut" href="#apex"><span class="big">APEX</span>'+TAG('SEASON 02')+'<h3>Apex 英雄</h3><p>第二屆邀請制三排賽，20 位教練帶隊，2027/2/27 正賽。</p><span class="go">ENTER →</span></a>'+
   '<a class="game later cut" href="#valorant"><span class="big">VCT</span>'+TAG('COMING SOON','dim')+'<h3>特戰英豪</h3><p>預計 2027 年下半年公布。</p><span class="go">MORE →</span></a></div>'+
 
+  '<a class="hof cut rise" href="#history"><span class="cup">S1</span><span><b>第一屆冠軍　NIU</b><span>正賽總分 154 分，Ne姆ネム・0與伊・TwitchUmisa</span></span><span class="go">HALL OF FAME →</span></a>'+
   SEC('FOUNDER','創辦人的話')+
   '<div class="bracket rise"><div class="founder"><span class="q">「</span><div>'+
   '<p>我創辦傲雪盃的初衷一直都是讓各大主播或是 Vtuber 能夠在本賽事中認識不同領域的人，不管是專職於繪畫又或是專職不同遊戲，只要你的身份是符合我們的規定，就可以來參加傲雪盃。</p>'+
@@ -488,6 +551,52 @@ function valorant(){
  '<div class="soon cut rise">'+TAG('2027 H2','dim')+'<h2>敬請期待</h2><p>特戰英豪社群賽預計於 2027 年下半年公布，賽事資訊、規則與參賽成員屆時會更新於此。</p><a class="btn cut" href="'+TWITCH+'"'+EXT+'>追蹤銀犬雪月的 Twitch →</a></div>';
 }
 
+
+/* ---------- 歷史賽事 ---------- */
+/* 第一屆資料：n 隊名、t 簡稱、p 隊長/隊員、sub 替補、m 正賽六場、mt 正賽總分、mr 正賽名次、f 娛樂賽三場、ft 娛樂賽總分、fr 娛樂賽名次、pt 四次練習賽總分 */
+var H1=[{"n":"馬鈴薯伺服器別搞","t":"PSNT","p":["YuKiMu RinKu@VT","Twitch_ianchen","魅魔肥肥"],"sub":null,"m":[6,15,1,8,15,0],"mt":45,"mr":4,"f":[0,0,15],"ft":15,"fr":7,"pt":[10,37,80,56]},{"n":"宙菌伊拳","t":"IRZ","p":["zorara","甜密乳酸菌","Iriii"],"sub":null,"m":[3,3,11,1,2,1],"mt":21,"mr":11,"f":[1,7,1],"ft":9,"fr":13,"pt":[49,10,null,null]},{"n":"天使龍狼團","t":"ADW","p":["monet milk","迦勒caleb_Ch","NaiCha Ch."],"sub":"落心 Oto_Shinn","m":[2,5,7,3,0,4],"mt":21,"mr":11,"f":[2,1,0],"ft":3,"fr":18,"pt":[7,1,5,9]},{"n":"槍馬人菜網路卡全員漢堡","t":"DRS","p":["tsukishiro","汪那史利普","阿芮嘎嘎嘎"],"sub":null,"m":[0,3,2,10,0,5],"mt":20,"mr":14,"f":[4,1,3],"ft":8,"fr":14,"pt":[36,77,33,84]},{"n":"妡ㄐ鬼","t":"SDH","p":["凜妡","77","桜羽子"],"sub":null,"m":[1,8,3,0,1,2],"mt":15,"mr":15,"f":[13,1,1],"ft":15,"fr":7,"pt":[16,3,26,23]},{"n":"葉葉想起莫莫的花","t":"YMX","p":["葉葉子ちえ_TTV","mo_chen_","可i也可壞ü"],"sub":"月月月亮","m":[1,8,0,1,3,0],"mt":13,"mr":17,"f":[20,4,0],"ft":24,"fr":5,"pt":[8,15,25,null]},{"n":"艾泥悠","t":"ENY","p":["悠然さん","JuJuO3O","Emily Smart"],"sub":"MoonMilktea","m":[7,1,4,1,0,2],"mt":15,"mr":15,"f":[0,2,1],"ft":3,"fr":18,"pt":[1,19,null,35]},{"n":"香寧香香堡","t":"FCS","p":["FCS_晟猫ちゃん","FCS_BugBoss","FCS_GB_SIX"],"sub":null,"m":[0,0,15,0,2,8],"mt":25,"mr":10,"f":[5,7,3],"ft":15,"fr":7,"pt":[null,13,59,59]},{"n":"萬語媞","t":"WYT","p":["瑟女是","Twitch_NightFire","oneone"],"sub":null,"m":[7,2,5,14,12,0],"mt":40,"mr":6,"f":[0,0,8],"ft":8,"fr":14,"pt":[33,72,51,42]},{"n":"OREA啊哈，請給我愛的力量","t":"OREA","p":["羅斯斯斯","Twitch_承承チェンチェン","Twitch_Yihuei11"],"sub":"AGT_cap_1i03","m":[13,0,1,0,5,9],"mt":28,"mr":8,"f":[8,7,5],"ft":20,"fr":6,"pt":[19,49,43,51]},{"n":"DD之魂","t":"SOD","p":["高岡Kronk","twitch_莊芙蕾_0817","千里吸香菜中...超快樂"],"sub":"LT roxy11over","m":[1,0,0,0,0,1],"mt":2,"mr":20,"f":[3,2,0],"ft":5,"fr":16,"pt":[1,54,17,20]},{"n":"しん（幸）や(亞)ち(血)","t":"SYC","p":["Twitch-雞血","亞茲ヤズ","彼岸幸ヒガンコウ"],"sub":null,"m":[9,2,6,12,5,0],"mt":34,"mr":7,"f":[11,17,11],"ft":39,"fr":3,"pt":[21,64,12,38]},{"n":"不用繳網紅稅","t":"POOR","p":["三玄庫崎","夏提","閃銀TTV"],"sub":"Ryoichi_0487","m":[0,1,0,4,0,2],"mt":7,"mr":18,"f":[3,4,5],"ft":12,"fr":10,"pt":[3,20,45,11]},{"n":"異常研究所","t":"MKZ","p":["子夜 ZtEND_ch","莫米亞","凱佩特斯"],"sub":null,"m":[11,3,8,10,4,5],"mt":41,"mr":5,"f":[4,5,3],"ft":12,"fr":10,"pt":[24,40,62,35]},{"n":"勸架變白給","t":"CCBG","p":["涂山白雪·。﹒♡†","Twitch鐘樓阿怪","九歌"],"sub":"我只玩瓦基","m":[0,1,0,1,1,2],"mt":5,"mr":19,"f":[0,0,2],"ft":2,"fr":20,"pt":[null,11,16,null]},{"n":"NIU","t":"","p":["Ne姆ネム","0與伊","TwitchUmisa"],"sub":null,"m":[17,34,36,11,26,30],"mt":154,"mr":1,"f":[13,26,15],"ft":54,"fr":2,"pt":[14,38,25,33]},{"n":"re：make","t":"RIL","p":["rk2451","luladesu_ttv","燃燒的久桃"],"sub":null,"m":[3,4,4,3,1,6],"mt":21,"mr":11,"f":[6,3,2],"ft":11,"fr":12,"pt":[14,23,7,22]},{"n":"你白木哦可樂","t":"BMCL","p":["白菜","紫木セい-Twitch","youta_karaku"],"sub":null,"m":[23,17,1,6,1,16],"mt":64,"mr":3,"f":[0,3,2],"ft":5,"fr":16,"pt":[31,38,31,null]},{"n":"SLO","t":"","p":["殺氣的可愛手","Ob8888","活靈活現8787"],"sub":"P1k0_owo","m":[3,0,1,1,9,12],"mt":26,"mr":9,"f":[2,26,10],"ft":38,"fr":4,"pt":[25,61,35,42]},{"n":"這裡怎麼有老人臭","t":"KOL","p":["歐賽賽","liweng0821","K阿爾伯特_Twitch"],"sub":null,"m":[7,8,9,26,24,6],"mt":80,"mr":2,"f":[28,9,30],"ft":67,"fr":1,"pt":[14,38,23,43]}];
+var HMODE='main';
+function hName(t){return esc(t.n)+(t.t?'<em>'+esc(t.t)+'</em>':'')}
+function hCell(v,hi){return v==null?'<td class="na">–</td>':'<td'+(hi?' class="hi"':'')+'>'+v+'</td>'}
+function hTable(mode){
+ var maps=['世界邊緣','風暴點','電流區','世界邊緣','風暴點','電流區'],h='',rows;
+ if(mode==='main'){
+  h='<tr><th>RANK</th><th style="text-align:left">TEAM</th>'+maps.map(function(m,i){return '<th>G'+(i+1)+'<small>'+m+'</small></th>'}).join('')+'<th>TOTAL</th></tr>';
+  var best=[0,1,2,3,4,5].map(function(i){return Math.max.apply(null,H1.map(function(t){return t.m[i]||0}))});
+  rows=H1.slice().sort(function(a,b){return a.mr-b.mr}).map(function(t){return '<tr class="'+(t.mr<=3?'top'+t.mr:'')+'"><td class="rk">'+t.mr+'</td><td class="tm-n">'+hName(t)+'</td>'+t.m.map(function(v,i){return hCell(v,v&&v===best[i])}).join('')+'<td class="tot">'+t.mt+'</td></tr>'});
+ }else if(mode==='fun'){
+  h='<tr><th>RANK</th><th style="text-align:left">TEAM</th><th>G1<small>奧林匹斯</small></th><th>G2<small>王者峽谷</small></th><th>G3<small>風暴點</small></th><th>TOTAL</th></tr>';
+  rows=H1.slice().sort(function(a,b){return a.fr-b.fr||b.ft-a.ft}).map(function(t){return '<tr class="'+(t.fr<=3?'top'+t.fr:'')+'"><td class="rk">'+t.fr+'</td><td class="tm-n">'+hName(t)+'</td>'+t.f.map(function(v){return hCell(v)}).join('')+'<td class="tot">'+t.ft+'</td></tr>'});
+ }else{
+  h='<tr><th>#</th><th style="text-align:left">TEAM</th><th>第 1 次</th><th>第 2 次</th><th>第 3 次</th><th>第 4 次</th><th>合計</th></tr>';
+  var best=[0,1,2,3].map(function(i){return Math.max.apply(null,H1.map(function(t){return t.pt[i]||0}))});
+  rows=H1.slice().map(function(t){return {t:t,s:t.pt.reduce(function(a,v){return a+(v||0)},0)}}).sort(function(a,b){return b.s-a.s}).map(function(o,i){var t=o.t;return '<tr><td class="rk">'+(i+1)+'</td><td class="tm-n">'+hName(t)+'</td>'+t.pt.map(function(v,k){return hCell(v,v&&v===best[k])}).join('')+'<td class="tot">'+o.s+'</td></tr>'});
+ }
+ return '<table class="sb"><thead>'+h+'</thead><tbody>'+rows.join('')+'</tbody></table>';
+}
+function histPage(){
+ var top=H1.slice().sort(function(a,b){return a.mr-b.mr}),podium=[top[1],top[0],top[2]];
+ return '<section class="page-head cut rise"><span class="kicker">ARCHIVE · HALL OF FAME</span><h1>傲雪盃 <span>歷史賽事</span></h1><p>歷屆 Apex 英雄賽事成績與參賽名單</p><img src="logo.webp" alt=""></section>'+
+ '<nav class="tabs" aria-label="屆數"><a class="cut on" href="#history">第一屆</a><a class="cut" href="#apex">第二屆（進行中）</a></nav>'+
+ SEC('SEASON 01','第一屆　前三名')+
+ '<p class="muted" style="margin:-8px 0 20px">2026 年 7 月 11 日正賽　·　20 支隊伍　·　每隊 3 人（可登記 1 名替補）</p>'+
+ '<div class="champs">'+podium.map(function(t){return '<div class="champ cut rise r'+t.mr+'"><span class="pts">'+t.mt+'<small>PTS</small></span><span class="place">'+['','CHAMPION 冠軍','2ND 亞軍','3RD 季軍'][t.mr]+'</span><h4>'+esc(t.n)+'</h4><span class="tg">'+(t.t?esc(t.t):'&nbsp;')+'</span><ul>'+t.p.map(function(p){return '<li>'+esc(p)+'</li>'}).join('')+'</ul></div>'}).join('')+'</div>'+
+ SEC('STANDINGS','成績表')+
+ '<div class="seg" id="seg"><button data-m="main">正賽</button><button data-m="fun">娛樂賽</button><button data-m="prac">練習賽</button></div>'+
+ '<div class="tblwrap cut rise" id="sbw"></div>'+
+ '<p class="note" style="margin-top:10px" id="sbn"></p>'+
+ SEC('TEAMS','參賽隊伍')+
+ '<div class="h-teams">'+top.map(function(t,i){return '<div class="ht cut rise'+(t.mr<=3?' top':'')+'" style="animation-delay:'+Math.min(i*30,450)+'ms"><div class="ht-h"><span class="rk">'+(t.mr<10?'0':'')+t.mr+'</span><div><h4>'+esc(t.n)+'</h4><small>'+(t.t?esc(t.t)+' · ':'')+t.mt+' PTS</small></div></div><ul>'+t.p.map(function(p){return '<li>'+esc(p)+'</li>'}).join('')+(t.sub?'<li class="sb2">替補 '+esc(t.sub)+'</li>':'')+'</ul></div>'}).join('')+'</div>'+
+ '<p class="note">名次以正賽總分排序，同分者並列。資料來源：主辦單位提供之第一屆成績表。</p>';
+}
+function histSwitch(){
+ var seg=document.getElementById('seg');if(!seg)return;
+ var notes={main:'正賽共 6 場，依地圖輪替進行。紅字為該場最高分。',fun:'娛樂賽共 3 場，使用奧林匹斯、王者峽谷、風暴點。',prac:'練習賽共 4 次，表內為每次的總分，「–」表示該次未出賽。紅字為該次最高分。'};
+ function set(m){HMODE=m;document.getElementById('sbw').innerHTML=hTable(m);document.getElementById('sbn').textContent=notes[m];seg.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.m===m)})}
+ seg.addEventListener('click',function(e){var b=e.target.closest('button');if(b)set(b.dataset.m)});
+ set(HMODE);
+}
+
 /* ---------- 倒數 ---------- */
 var cdTimer=0;
 function countdown(){
@@ -525,14 +634,14 @@ var app=document.getElementById("app");
 function route(){
  clearInterval(cdTimer);
  var h=(location.hash||"#home").slice(1),p=h.split("-"),k=p[0],tab=p[1]||"info";
- if(k!=="apex"&&k!=="valorant")k="home";
+ if(k!=="apex"&&k!=="valorant"&&k!=="history")k="home";
  if(!TABS.some(function(t){return t[0]===tab}))tab="info";
  var prevK=app.dataset.k;
- app.innerHTML=k==="home"?home():(k==="apex"?apex(tab):valorant());
+ app.innerHTML=k==="home"?home():(k==="apex"?apex(tab):(k==="history"?histPage():valorant()));
  app.dataset.k=k;
  document.querySelectorAll("#nav a").forEach(function(a){a.classList.toggle("on",a.dataset.k===k)});
- document.title=(k==="home"?"傲雪盃":(k==="apex"?"Apex 英雄":"特戰英豪")+"｜傲雪盃")+"｜社群賽";
- countdown();search();
+ document.title=(k==="home"?"傲雪盃":({apex:"Apex 英雄",valorant:"特戰英豪",history:"歷史賽事"}[k])+"｜傲雪盃")+"｜社群賽";
+ countdown();search();histSwitch();
  var ph=document.querySelector('.page-head'),stop=ph?ph.offsetTop+ph.offsetHeight-document.querySelector('header').offsetHeight:0;
  if(prevK===k&&k==="apex"&&window.scrollY>stop)window.scrollTo(0,stop);else window.scrollTo(0,0);
 }
