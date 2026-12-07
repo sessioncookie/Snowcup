@@ -545,7 +545,9 @@ rules:function(){
  '<p class="note">主辦單位保留最終解釋權。</p>';
 },
 teams:function(){
- function co(n){for(var i=0;i<C.length;i++)if(C[i][0]===n)return C[i];return [n,'','']}
+ /* 教練：先找教練名單 C；找不到就用選手名單 L 的頻道連結，牌位留空 */
+ function co(n){for(var i=0;i<C.length;i++)if(C[i][0]===n)return [n,C[i][1],'https://www.twitch.tv/'+C[i][2]];return [n,'',L[n]||'#']}
+ function rk(r){return r==='頂獵'?'PREDATOR':(r==='大師'?'MASTER':'')}
  function tile(n,href,role,cls){var a=AV[n],nm='<a class="pn" href="'+esc(href)+'"'+EXT+'><b>'+esc(n)+'</b><i class="role">'+role+'</i></a>';
   if(a)return '<div class="pp art'+cls+'"><button type="button" class="av cut" data-full="'+esc(a.replace(/^avatars\//,'avatars/full/'))+'" data-n="'+esc(n)+'" data-href="'+esc(href)+'" aria-label="查看 '+esc(n)+' 的立繪"><img src="'+esc(a)+'" alt="" loading="lazy"></button>'+nm+'</div>';
   return '<div class="pp'+cls+'"><a class="av cut" href="'+esc(href)+'"'+EXT+' tabindex="-1" aria-hidden="true">'+esc(Array.from(n)[0])+'</a>'+nm+'</div>'}
@@ -553,8 +555,8 @@ teams:function(){
  '<label class="search cut"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="搜尋選手或隊名" aria-label="搜尋選手或隊名"></label></div>'+
  '<div class="teams">'+T.map(function(t,i){var c=co(t[1]),no=(i<9?'0':'')+(i+1);
   return '<div class="tm cut rise" style="animation-delay:'+Math.min(i*35,500)+'ms" data-s="'+esc((t[0]+' '+t.slice(1).join(' ')).toLowerCase())+'">'+
-  '<div class="tmh"><span class="seed">#'+no+'</span><div><h4'+(t[0]?'':' class="tbd"')+'>'+(t[0]?esc(t[0]):'隊名待定')+'</h4><small>TEAM '+no+' · COACH '+(c[1]==='頂獵'?'PREDATOR':'MASTER')+'</small></div></div>'+
-  '<div class="ppl">'+tile(c[0],'https://www.twitch.tv/'+c[2],'COACH · '+c[1],' c')+t.slice(2).map(function(m){return tile(m,L[m]||'#','PLAYER','')}).join('')+'</div></div>'}).join('')+
+  '<div class="tmh"><span class="seed">#'+no+'</span><div><h4'+(t[0]?'':' class="tbd"')+'>'+(t[0]?esc(t[0]):'隊名待定')+'</h4><small>TEAM '+no+(rk(c[1])?' · COACH '+rk(c[1]):'')+'</small></div></div>'+
+  '<div class="ppl">'+tile(c[0],c[2],'COACH'+(c[1]?' · '+c[1]:''),' c')+t.slice(2).map(function(m){return tile(m,L[m]||'#','PLAYER','')}).join('')+'</div></div>'}).join('')+
  '</div><div class="empty cut" id="empty">找不到符合的選手或隊伍。</div>';
 }};
 
