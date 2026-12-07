@@ -250,10 +250,27 @@ ol.rules li .tag{margin-left:8px;vertical-align:2px}
 .pp{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;text-decoration:none;min-width:0}
 .av{--cut:10px;width:64px;height:64px;background:var(--panel-3);display:grid;place-items:center;font:900 24px "Noto Sans TC";color:var(--ice);overflow:hidden;transition:transform .15s}
 .av img{width:100%;height:100%;object-fit:cover}
-.pp:hover .av{transform:translateY(-3px)}
+a.av{text-decoration:none}
+button.av{border:0;padding:0;cursor:zoom-in;font:inherit}
+.pp .av:hover,.pp .av:focus-visible{transform:translateY(-3px)}
+.pp.art .av:hover,.pp.art .av:focus-visible{box-shadow:inset 0 0 0 2px var(--red)}
+.pp.art .av:hover img{transform:scale(1.06)}
+.av img{transition:transform .2s}
 .pp.c .av{background:var(--red-deep);color:#fff}
+.pn{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:inherit;min-width:0;max-width:100%}
 .pp b{font-weight:700;font-size:14px;line-height:1.3;overflow-wrap:anywhere}
-.pp:hover b{color:var(--red)}
+.pn:hover b{color:var(--red)}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:24px;background:rgba(5,9,18,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.lb.on{display:grid;animation:lbIn .2s ease-out}
+@keyframes lbIn{from{opacity:0}}
+.lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:16px;max-width:100%}
+.lb img{display:block;max-width:min(92vw,960px);max-height:calc(100vh - 150px);object-fit:contain;filter:drop-shadow(0 24px 48px rgba(0,0,0,.55))}
+.lb figcaption{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center}
+.lb figcaption b{font:900 22px "Noto Sans TC";color:var(--ink)}
+.lb figcaption .btn{padding:8px 18px;font-size:14px}
+.lb-x{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;background:var(--panel-2);color:var(--ink);font:700 24px/1 "Chakra Petch";cursor:pointer}
+.lb-x:hover{background:var(--red)}
 .role{font-style:normal;font:700 10px "Chakra Petch";letter-spacing:.14em;color:var(--ice-dim)}
 .pp.c .role{color:var(--red)}
 .empty{display:none;padding:40px;text-align:center;color:var(--ice-dim);background:var(--panel)}
@@ -409,8 +426,8 @@ function OL(a){return '<ol class="rules">'+a.map(function(r,i){var ban=/禁賽|�
 var L={"雞血": "https://www.twitch.tv/chickenlian", "學長シニア": "https://www.twitch.tv/senpai_0518", "白菜菜菜子": "https://www.twitch.tv/hakukuo", "紫木せい": "https://www.twitch.tv/murasakikusei_0419", "Umisa": "https://www.twitch.tv/umisa", "承承チェンチェン": "https://www.twitch.tv/cheng_1112", "熊貓貓パンダ": "https://www.twitch.tv/panda0219work", "白桜雪羽": "https://www.twitch.tv/wssf_1123", "夜歌可樂": "https://www.twitch.tv/youta_karaku", "厭世歐逼": "https://www.twitch.tv/ob_chin", "洢灰": "https://www.twitch.tv/yihuei11", "蔡小瓜_": "https://www.twitch.tv/cai415", "涅姆": "https://www.twitch.tv/nemuvtubertw", "王普露": "https://www.twitch.tv/mepulu0610", "莎克咪": "https://www.twitch.tv/shakumi393", "殺氣的可愛手": "https://www.twitch.tv/shashou_0318", "子夜": "https://www.twitch.tv/ztend_ch", "葉葉子": "https://www.twitch.tv/yayazi0723", "夏提": "https://www.twitch.tv/siati1021", "瑟媞": "https://www.twitch.tv/psychemori_vt", "啾卡卡": "https://www.twitch.tv/jokerk9kk", "けみい": "https://www.twitch.tv/ouo_cami", "戰場指揮官": "https://www.twitch.tv/smallq_0502", "阿香啵啵": "https://www.twitch.tv/chikayan", "幽靈族の幽鬼": "https://www.twitch.tv/yuki_1122_vtuber", "娜秋の海德": "https://www.twitch.tv/nacho_hyde", "貓乃瑠依": "https://www.twitch.tv/ruidayo030", "紅包小精靈六弟": "https://www.twitch.tv/six_canber", "天野さき": "https://www.twitch.tv/saki_amano", "三玄庫崎": "https://www.twitch.tv/session_cookie", "雪夢凜空": "https://www.twitch.tv/yukimurinku", "煙月アキラ": "https://www.twitch.tv/yanyuetim", "嘎嘎丫": "https://www.twitch.tv/kkoaokk", "墨澔": "https://www.twitch.tv/555oooji", "抹阿茶": "https://www.twitch.tv/yuzu_0219", "Lds_owo": "https://www.twitch.tv/lds_owo", "魅魔肥肥": "https://www.twitch.tv/fat0615", "凱佩特斯": "https://www.twitch.tv/kaipeites", "粗粗丶": "https://www.twitch.tv/er0na_", "ゆきな雪奈": "https://www.twitch.tv/yukina_0917", "勾等": "https://www.twitch.tv/golden0907", "社恐幫花花": "https://www.twitch.tv/tempest_2150", "sexymemechou": "https://www.twitch.tv/sexymemechou", "雪狼阿茶": "https://www.twitch.tv/rtea0527", "雷槍": "https://www.twitch.tv/th_lancer", "五十鈴抹茶": "https://www.twitch.tv/isuzumaccha", "仔魚": "https://www.twitch.tv/ziifish", "咪姆": "https://www.twitch.tv/0_meemu_0", "天櫻咲樂": "https://www.twitch.tv/mayurasakura", "路小雨": "https://www.twitch.tv/rainluuuu_", "憩貓脆脆": "https://www.twitch.tv/yasumi_crisp", "晝夜ひるよる": "https://www.twitch.tv/hiruyoru1016", "三毛 SanMou": "https://www.twitch.tv/san_mou", "雪下靈狐": "https://www.twitch.tv/snow1544", "雨宮宮宮": "https://www.twitch.tv/amemiyarin", "舒鼠鼠數": "https://www.twitch.tv/susumii_eue", "奇奇": "https://www.twitch.tv/kenny345812", "雪羽Yuki": "https://www.youtube.com/@Yukiha_Vtuber", "Dhyana Ch. 渧亞納": "https://www.youtube.com/@_dhyana_", "Kill Ch. 凱傲": "https://www.youtube.com/@_Kill__"};
 var C=[["江季", "大師", "joungji"], ["skyhao", "大師", "skyhao0000"], ["紫玥櫻", "大師", "jinder922"], ["筍弟", "大師", "lh0511ing"], ["pikoFps", "大師", "pikofps"], ["妾身", "大師", "thatsall_warawa"], ["ElbertWiFi", "大師", "elbertwifi"], ["草莓碎碎冰", "大師", "nononoo3o"], ["智勋", "頂獵", "qqmuntal"], ["蔚月", "大師", "weiyue001"], ["西子ルナ", "頂獵", "xiziruna18"], ["飛羊", "大師", "xiang_0721"], ["粗粗粗納米", "大師", "tsunami_fq"], ["油條桑", "大師", "ayato0219__"], ["希恩です", "頂獵", "cn0402_fps"], ["winter", "頂獵", "w1nt3r0w0"], ["離尘", "大師", "lira_cinder"], ["bob", "頂獵", "nataplayer2020"], ["sony", "頂獵", "sony_ouo"], ["啤酒酒", "頂獵", "beer0924"]];
 var T=[["社恐幫暗殺者", "江季", "學長シニア", "嘎嘎丫", "社恐幫花花"], ["好葉！莎鼠全部人", "skyhao", "莎克咪", "葉葉子", "舒鼠鼠數"], ["", "雪狼阿茶", "雪狼阿茶", "瑟媞", "凱佩特斯"], ["", "筍弟", "粗粗丶", "三毛 SanMou", "雨宮宮宮"], ["", "pikoFps", "殺氣的可愛手", "熊貓貓パンダ", "憩貓脆脆"], ["", "妾身", "紅包小精靈六弟", "晝夜ひるよる", "ゆきな雪奈"], ["", "ElbertWiFi", "けみい", "sexymemechou", "天櫻咲樂"], ["全男班平等創飛所有人", "草莓碎碎冰", "雞血", "Dhyana Ch. 渧亞納", "墨澔"], ["香嫩烤肥魚", "智勋", "魅魔肥肥", "雪羽Yuki", "阿香啵啵"], ["", "蔚月", "涅姆", "子夜", "夜歌可樂"], ["", "西子ルナ", "Lds_owo", "啾卡卡", "五十鈴抹茶"], ["", "飛羊", "洢灰", "王普露", "仔魚"], ["", "粗粗粗納米", "紫木せい", "路小雨", "貓乃瑠依"], ["", "油條桑", "Umisa", "白菜菜菜子", "白桜雪羽"], ["", "希恩です", "勾等", "厭世歐逼", "三玄庫崎"], ["", "winter", "雪夢凜空", "天野さき", "奇奇"], ["", "離尘", "娜秋の海德", "Kill Ch. 凱傲", "幽靈族の幽鬼"], ["BOB'S BOX FACTORY", "bob", "戰場指揮官", "承承チェンチェン", "煙月アキラ"], ["", "sony", "雷槍", "雪下靈狐", "抹阿茶"], ["", "啤酒酒", "咪姆", "蔡小瓜_", "夏提"]];
-/* 頭像：在這裡填入 名字: "圖片網址"，例如 "江季": "avatars/joungji.png" */
-var AV={};
+/* 頭像：名字: "avatars/檔名.webp"。全身立繪放在 avatars/full/ 同檔名，點頭像會放大顯示 */
+var AV={"娜秋の海德": "avatars/nacho_hyde.webp", "skyhao": "avatars/skyhao0000.webp", "仔魚": "avatars/ziifish.webp", "紅包小精靈六弟": "avatars/six_canber.webp", "凱佩特斯": "avatars/kaipeites.webp", "勾等": "avatars/golden0907.webp", "啤酒酒": "avatars/beer0924.webp", "嘎嘎丫": "avatars/kkoaokk.webp", "夏提": "avatars/siati1021.webp", "天櫻咲樂": "avatars/mayurasakura.webp", "天野さき": "avatars/saki_amano.webp", "奇奇": "avatars/kenny345812.webp", "子夜": "avatars/ztend_ch.webp", "戰場指揮官": "avatars/smallq_0502.webp", "厭世歐逼": "avatars/ob_chin.webp", "洢灰": "avatars/yihuei11.webp", "涅姆": "avatars/nemuvtubertw.webp", "Dhyana Ch. 渧亞納": "avatars/dhyana.webp", "白菜菜菜子": "avatars/hakukuo.webp", "紫木せい": "avatars/murasakikusei_0419.webp", "舒鼠鼠數": "avatars/susumii_eue.webp", "葉葉子": "avatars/yayazi0723.webp", "蔡小瓜_": "avatars/cai415.webp", "西子ルナ": "avatars/xiziruna18.webp", "阿香啵啵": "avatars/chikayan.webp", "雞血": "avatars/chickenlian.webp", "雨宮宮宮": "avatars/amemiyarin.webp", "雪狼阿茶": "avatars/rtea0527.webp", "雷槍": "avatars/th_lancer.webp", "飛羊": "avatars/xiang_0721.webp", "雪夢凜空": "avatars/yukimurinku.webp", "ElbertWiFi": "avatars/elbertwifi.webp", "Kill Ch. 凱傲": "avatars/kill.webp", "煙月アキラ": "avatars/yanyuetim.webp", "sexymemechou": "avatars/sexymemechou.webp", "粗粗丶": "avatars/er0na_.webp"};
 
 /* ---------- 首頁 ---------- */
 function home(){
@@ -529,8 +546,10 @@ rules:function(){
 },
 teams:function(){
  function co(n){for(var i=0;i<C.length;i++)if(C[i][0]===n)return C[i];return [n,'','']}
- function tile(n,href,role,cls){var img=AV[n]?'<img src="'+esc(AV[n])+'" alt="">':esc(Array.from(n)[0]);return '<a class="pp'+cls+'" href="'+esc(href)+'"'+EXT+'><span class="av cut">'+img+'</span><b>'+esc(n)+'</b><i class="role">'+role+'</i></a>'}
- return '<div class="tools"><p class="muted" style="margin:0">共 '+T.length+' 支隊伍，每隊 1 位教練 + 3 位選手。點選頭像可前往直播頻道，隊名陸續公布中。</p>'+
+ function tile(n,href,role,cls){var a=AV[n],nm='<a class="pn" href="'+esc(href)+'"'+EXT+'><b>'+esc(n)+'</b><i class="role">'+role+'</i></a>';
+  if(a)return '<div class="pp art'+cls+'"><button type="button" class="av cut" data-full="'+esc(a.replace(/^avatars\//,'avatars/full/'))+'" data-n="'+esc(n)+'" data-href="'+esc(href)+'" aria-label="查看 '+esc(n)+' 的立繪"><img src="'+esc(a)+'" alt="" loading="lazy"></button>'+nm+'</div>';
+  return '<div class="pp'+cls+'"><a class="av cut" href="'+esc(href)+'"'+EXT+' tabindex="-1" aria-hidden="true">'+esc(Array.from(n)[0])+'</a>'+nm+'</div>'}
+ return '<div class="tools"><p class="muted" style="margin:0">共 '+T.length+' 支隊伍，每隊 1 位教練 + 3 位選手。點頭像看立繪，點名字前往直播頻道，隊名陸續公布中。</p>'+
  '<label class="search cut"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="搜尋選手或隊名" aria-label="搜尋選手或隊名"></label></div>'+
  '<div class="teams">'+T.map(function(t,i){var c=co(t[1]),no=(i<9?'0':'')+(i+1);
   return '<div class="tm cut rise" style="animation-delay:'+Math.min(i*35,500)+'ms" data-s="'+esc((t[0]+' '+t.slice(1).join(' ')).toLowerCase())+'">'+
@@ -614,6 +633,23 @@ function search(){
   document.querySelectorAll('.tm').forEach(function(t){var ok=!v||t.dataset.s.indexOf(v)>-1;t.style.display=ok?'':'none';if(ok)n++});
   document.getElementById('empty').style.display=n?'none':'block'});
 }
+
+/* ---------- 立繪放大 ---------- */
+var lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');
+lb.innerHTML='<button class="lb-x cut" type="button" aria-label="關閉">×</button><figure><img alt=""><figcaption><b></b><a class="btn cut"'+EXT+'>前往頻道</a></figcaption></figure>';
+document.body.appendChild(lb);
+var lbFrom=null;
+function lbClose(){if(!lb.classList.contains('on'))return;lb.classList.remove('on');lb.querySelector('img').removeAttribute('src');document.body.style.overflow='';if(lbFrom)lbFrom.focus()}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-full]');if(!b)return;
+ var im=lb.querySelector('img');lbFrom=b;
+ im.onerror=function(){im.onerror=null;im.src=b.querySelector('img').src};
+ im.src=b.dataset.full;im.alt=b.dataset.n+' 立繪';
+ lb.querySelector('figcaption b').textContent=b.dataset.n;
+ var go=lb.querySelector('figcaption a');go.href=b.dataset.href;go.style.display=b.dataset.href==='#'?'none':'';
+ lb.classList.add('on');document.body.style.overflow='hidden';lb.querySelector('.lb-x').focus()});
+lb.addEventListener('click',function(e){if(!e.target.closest('img,a'))lbClose()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')lbClose()});
+window.addEventListener('hashchange',lbClose);
 
 /* ---------- 雪花 ---------- */
 function snow(){
