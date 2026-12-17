@@ -2197,6 +2197,26 @@
             }
         .brk{--cut:16px;background:var(--panel);padding:18px 14px;margin-top:14px;overflow-x:auto}
 .brk svg{display:block;width:100%;max-width:560px;margin:0 auto;height:auto;font-family:"Noto Sans TC",sans-serif}
+.trs{position:relative;display:grid;gap:14px;padding-left:34px;max-width:760px}
+.trs::before{content:"";position:absolute;left:9px;top:24px;bottom:24px;border-left:2px dashed var(--line)}
+.tri{position:relative}
+.tri::before{content:"";position:absolute;left:-32px;top:26px;width:16px;height:16px;background:var(--red);transform:rotate(45deg);box-shadow:0 0 0 4px var(--void)}
+.tri>div{--cut:14px;background:var(--panel);border-left:4px solid var(--red);padding:16px 22px}
+.tri p{margin:0}
+.tri .tg{font-size:14px;color:var(--ice-dim)}
+.tri .dt{font:700 clamp(34px,7vw,48px)/1.15 "Chakra Petch",sans-serif}
+.tri .dt small{font:500 15px "Noto Sans TC",sans-serif;color:var(--ice-dim);margin-left:10px}
+.tri .rl{font:900 clamp(20px,4.5vw,26px)/1.3 "Noto Sans TC",sans-serif;margin-top:2px}
+.tri .nt{color:var(--ice-dim);font-size:14px;margin-top:6px}
+.tri .chips{display:flex;gap:8px;margin-top:10px}
+.tri .chips span{background:rgba(242,193,78,.12);color:var(--gold);border:1px solid rgba(242,193,78,.4);padding:1px 14px;font-size:13px}
+.tri.open::before{background:var(--void);border:2px solid var(--gold);width:12px;height:12px;left:-30px;top:28px}
+.tri.open>div{border-left-color:var(--gold)}
+.tri.final::before{width:20px;height:20px;left:-34px;top:24px;background:var(--ink)}
+.tri.final>div{background:linear-gradient(100deg,var(--red-deep),var(--red));border-left-color:var(--ink)}
+.tri.final .tg{color:#fff;font-weight:700;font-size:16px}
+.tri.final .dt small{color:#fff}
+.tri.done{opacity:.45}
 </style>
     </head>
     <body>
@@ -2406,13 +2426,24 @@
 
             /* ---------- Apex 分頁 ---------- */
             var TABS = [["info", "賽事資訊", "INFO"], ["intro", "賽事介紹", "ABOUT"], ["rules", "賽事規則", "RULES"], ["teams", "參賽成員", "TEAMS"]];
+            function TRS() {
+                var now = Date.now();
+                function it(k, end, inner) { return '<div class="tri' + (k ? ' ' + k : '') + (end && now >= end ? ' done' : '') + ' rise"><div class="cut">' + inner + '</div></div>' }
+                function day(tg, d) { return '<p class="tg">' + tg + '</p><p class="dt">' + d + '<small>週六</small></p>' }
+                return '<div class="trs">'
+                    + it('', new Date(2027, 0, 10).getTime(), day('正式訓練賽', '1/9'))
+                    + it('open', 0, '<p class="tg">1 月起</p><p class="rl">每週五、六</p><p class="nt">報名達 30 人即開啟訓練賽，未滿 30 人不開賽。</p><div class="chips"><span>週五</span><span>週六</span></div>')
+                    + it('', new Date(2027, 1, 21).getTime(), day('正式訓練賽', '2/20'))
+                    + it('final', new Date(2027, 1, 28).getTime(), day('正式比賽', '2/27'))
+                    + '</div>'
+            }
             var APEX = {
                 info: function() {
                     return '<div class="stats">' + [['02.27', '正賽 SAT 19:00'], ['20<small>隊</small>', '每隊 1 教練 + 3 選手'], ['60<small>PTS</small>', '達標即聽牌（賽點制）'], ['8<small>場</small>', '最多場數']].map(function(s, i) {
                         return '<div class="stat cut rise" style="animation-delay:' + (i * 60) + 'ms"><b>' + s[0] + '</b><span>' + s[1] + '</span></div>'
                     }).join('') + '</div>' + SUB('賽事資訊') + '<div class="panel cut rise"><dl>' + [['主台直播', '<a class="host" href="' + TWITCH + '"' + EXT + '><span class="av cut"><img src="avatars/whitesnowmoon.webp" alt=""></span><span><b>銀犬雪月</b><i>HOST · 主辦人</i></span></a>'], ['正賽', '2027 年 2 月 27 日（六）晚上 7 點開賽，6:30 集合。'], ['選秀', '已於 2026 年 11 月 7 日完成。'], ['練習賽', '選秀後每週五、六晚上 8 點。'], ['比賽模式', 'Apex 英雄三排，賽點制，最多 8 場。'], ['參賽方式', '不開放報名，由主辦邀請教練與選手（以個人為單位）。'], ['聯絡主辦', 'Discord：sliverdog，或 <a href="' + DISCORD + '"' + EXT + '>加入 Discord 伺服器</a>。']].map(function(r) {
                         return '<div class="row"><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'
-                    }).join('') + '</dl></div>' + '<div class="callout cut"><p>如遇特殊情況或不可抗力因素，賽事日期可能有所異動，延期時間最長以兩個月為限，實際日期將另行通知。</p><p>敬請各位提前安排時間，並留意後續賽程公告。</p></div>' + SUB('正賽地圖輪替') + '<div class="maps">' + ['世界邊緣', '風暴點', '電流區', '殘月'].map(function(m, i) {
+                    }).join('') + '</dl></div>' + '<div class="callout cut"><p>如遇特殊情況或不可抗力因素，賽事日期可能有所異動，延期時間最長以兩個月為限，實際日期將另行通知。</p><p>敬請各位提前安排時間，並留意後續賽程公告。</p></div>' + SUB('訓練賽賽程') + TRS() + SUB('正賽地圖輪替') + '<div class="maps">' + ['世界邊緣', '風暴點', '電流區', '殘月'].map(function(m, i) {
                         return '<div class="map cut rise" style="animation-delay:' + (i * 70) + 'ms"><span class="n">0' + (i + 1) + '</span><span class="label">MAP 0' + (i + 1) + '</span><b>' + m + '</b></div>'
                     }).join('') + '</div>' + '<p class="note" style="margin-top:12px">依序輪替，打完殘月後回到世界邊緣。</p>' + SUB('比賽獎金') + '<div class="prizes"><div class="podium rise">' + '<div class="p2"><small>2ND</small><b>5,400</b><span>NT$</span></div>' + '<div class="p1"><small>CHAMPION</small><b>8,400</b><span>NT$</span></div>' + '<div class="p3"><small>3RD</small><b>3,200</b><span>NT$</span></div></div>' + '<div class="awards rise"><div class="award cut"><span>最佳 MVP<small>冠軍隊中表現最好的選手</small></span><b>1,000</b></div>' + '<div class="award cut"><span>最佳教練<small>整隊進步幅度最大</small></span><b>1,000</b></div>' + '<div class="award cut" style="background:transparent;box-shadow:inset 0 0 0 1px var(--line)"><span>總獎金</span><b style="color:var(--gold)">19,000</b></div></div></div>' + '<p class="note">主辦單位保留最終解釋權。</p>';
                 },
